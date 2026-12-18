@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 - Uninstaller: apps installed as root (e.g. by a .pkg) are moved to the Trash after the macOS administrator prompt instead of being skipped.
 - Settings → Cleaning: option to have the Uninstaller delete apps and leftovers permanently instead of moving them to the Trash (off by default).
@@ -23,5 +25,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Natural green theme and leaf app icon.
 - Update checker that compares the installed version with the latest GitHub release.
 
-[Unreleased]: https://github.com/Iambulldog/cleanM/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Iambulldog/cleanM/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Iambulldog/cleanM/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Iambulldog/cleanM/releases/tag/v1.0.0
