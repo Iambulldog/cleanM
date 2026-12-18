@@ -110,19 +110,25 @@ enum AppInventoryService {
         }.value
     }
 
-    /// Moves the app and the selected leftovers to the Trash.
-    static func uninstall(_ app: InstalledApp, leftovers: [Leftover]) async -> CleanResult {
+    /// Moves the app and the selected leftovers to the Trash, or deletes them when `permanently` is set.
+    static func uninstall(_ app: InstalledApp, leftovers: [Leftover], permanently: Bool = false) async -> CleanResult {
         if app.isSystemApp {
             return CleanResult(failures: [CleanFailure(url: app.url, message: "System apps can't be uninstalled.")])
         }
         if isRunning(app) {
             return CleanResult(failures: [CleanFailure(url: app.url, message: "\(app.name) is running. Quit it first.")])
         }
-        var result = await CleaningService.clean([CleanRequest(url: app.url, size: app.size)],
-                                                 permanently: false, allowApplications: true)
+        let appRequest = CleanRequest(url: app.url, size: app.size)
+        var result: CleanResult
+        if CleaningService.needsAdminRights(app.url) {
+            // Installed by a .pkg as root: macOS asks for an admin password, then the app goes to the Trash.
+            result = await CleaningService.trashWithAdminRights(appRequest, permanently: permanently)
+        } else {
+            result = await CleaningService.clean([appRequest], permanently: permanently, allowApplications: true)
+        }
         guard result.failures.isEmpty else { return result }
         let extra = await CleaningService.clean(leftovers.map { CleanRequest(url: $0.url, size: $0.size) },
-                                                permanently: false)
+                                                permanently: permanently)
         result.merge(extra)
         return result
     }

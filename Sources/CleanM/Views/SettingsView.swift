@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(UpdateVM.self) private var updates
     @AppStorage("checkForUpdatesAutomatically") private var autoCheck = true
     @AppStorage("deletePermanently") private var deletePermanently = false
+    @AppStorage("uninstallPermanently") private var uninstallPermanently = false
     @AppStorage("showCPUInMenuBar") private var showCPU = true
     @State private var hasFDA = PermissionService.hasFullDiskAccess()
 
@@ -37,7 +38,8 @@ struct SettingsView: View {
             }
             Section("Cleaning") {
                 Toggle("Delete System Junk permanently instead of moving it to the Trash", isOn: $deletePermanently)
-                Text("Items in the Trash can be restored. Leave this off unless you are sure.")
+                Toggle("Uninstaller: delete apps and leftovers permanently (skip the Trash)", isOn: $uninstallPermanently)
+                Text("Items in the Trash can be restored. Permanently deleted files can't. Leave these off unless you are sure.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Menu Bar") {

@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- Uninstaller: apps installed as root (e.g. by a .pkg) are moved to the Trash after the macOS administrator prompt instead of being skipped.
+- Settings → Cleaning: option to have the Uninstaller delete apps and leftovers permanently instead of moving them to the Trash (off by default).
 - Release pipeline signs with Developer ID (hardened runtime + secure timestamp), notarizes and staples automatically when a certificate and `notarytool` profile are available.
 
 ## [1.0.0] - 2026-11-20

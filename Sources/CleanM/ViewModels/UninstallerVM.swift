@@ -58,7 +58,9 @@ final class UninstallerVM {
     func uninstallSelected() async {
         guard let app = selectedApp else { return }
         isUninstalling = true
-        let result = await AppInventoryService.uninstall(app, leftovers: leftovers.filter(\.isSelected))
+        let permanently = UserDefaults.standard.bool(forKey: "uninstallPermanently")
+        let result = await AppInventoryService.uninstall(app, leftovers: leftovers.filter(\.isSelected),
+                                                         permanently: permanently)
         lastResult = result
         isUninstalling = false
         if !result.failures.contains(where: { $0.url == app.url }) {

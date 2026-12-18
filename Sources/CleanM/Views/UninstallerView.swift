@@ -3,6 +3,7 @@ import SwiftUI
 
 struct UninstallerView: View {
     @Environment(UninstallerVM.self) private var vm
+    @AppStorage("uninstallPermanently") private var uninstallPermanently = false
     @State private var confirm = false
 
     var body: some View {
@@ -19,10 +20,20 @@ struct UninstallerView: View {
         .padding(24)
         .task { if vm.apps.isEmpty { await vm.load() } }
         .confirmationDialog("Uninstall \(vm.selectedApp?.name ?? "")?", isPresented: $confirm) {
-            Button("Move to Trash", role: .destructive) { Task { await vm.uninstallSelected() } }
+            Button(uninstallPermanently ? "Delete Permanently" : "Move to Trash", role: .destructive) {
+                Task { await vm.uninstallSelected() }
+            }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The app and \(vm.leftovers.filter(\.isSelected).count) selected support items will be moved to the Trash.")
+            let count = vm.leftovers.filter(\.isSelected).count
+            let base = uninstallPermanently
+                ? "The app and \(count) selected support items will be deleted permanently. This can't be undone."
+                : "The app and \(count) selected support items will be moved to the Trash."
+            if let app = vm.selectedApp, CleaningService.needsAdminRights(app.url) {
+                Text(base + " This app was installed by an administrator, so macOS will ask for your password.")
+            } else {
+                Text(base)
+            }
         }
     }
 
